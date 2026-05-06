@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 /* ----------------------------------------------------------
-   🧩 MongoDB connection & Conditional Seeding
+    MongoDB connection & Conditional Seeding
 -------------------------------------------------------------*/
 mongoose
   .connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/studentapp", {
@@ -19,15 +19,15 @@ mongoose
     useUnifiedTopology: true,
   })
   .then(async () => {
-    console.log("✅ MongoDB connected");
+    console.log(" MongoDB connected");
     await Student.deleteMany({});
     await Student.insertMany(seedData);
     console.log("Database reset and default students imported!");
   })
-  .catch((err) => console.error("❌ MongoDB connection error:", err));
+  .catch((err) => console.error(" MongoDB connection error:", err));
 
 /* ----------------------------------------------------------
-   🧠 ADMIN LOGIN
+    ADMIN LOGIN
 -------------------------------------------------------------*/
 const ADMIN_EMAIL = "admin@swin.edu.au";
 const ADMIN_PASSWORD = "admin123";
@@ -36,19 +36,19 @@ app.post("/api/admin/login", async (req, res) => {
   try {
     const { email, password } = req.body;
     if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-      console.log("✅ Admin logged in");
+      console.log(" Admin logged in");
       return res.status(200).json({ message: "Admin login successful" });
     }
-    console.log("❌ Invalid admin credentials");
+    console.log(" Invalid admin credentials");
     return res.status(401).json({ message: "Invalid admin credentials" });
   } catch (err) {
-    console.error("❌ Error during admin login:", err);
+    console.error(" Error during admin login:", err);
     res.status(500).json({ message: "Server error during admin login" });
   }
 });
 
 /* ----------------------------------------------------------
-   🧠 STUDENT LOGIN / REGISTER
+    STUDENT LOGIN / REGISTER
 -------------------------------------------------------------*/
 app.post("/api/login", async (req, res) => {
   try {
@@ -72,7 +72,7 @@ app.post("/api/login", async (req, res) => {
         studentId: email.split("@")[0],
       });
       await newStudent.save();
-      console.log(`🆕 New student registered: ${email}`);
+      console.log(` New student registered: ${email}`);
       return res
         .status(201)
         .json({ message: "New student detected — continue registration" });
@@ -86,18 +86,18 @@ app.post("/api/login", async (req, res) => {
       return res.status(401).json({ message: "Invalid password" });
     }
 
-    console.log(`✅ Existing student logged in: ${email}`);
+    console.log(` Existing student logged in: ${email}`);
     return res
       .status(200)
       .json({ message: "Welcome back!", student, existing: true });
   } catch (err) {
-    console.error("❌ Error during login:", err);
+    console.error(" Error during login:", err);
     res.status(500).json({ message: "Server error during login" });
   }
 });
 
 /* ----------------------------------------------------------
-   🧠 STUDENT SUBMIT / UPDATE DETAILS
+    STUDENT SUBMIT / UPDATE DETAILS
 -------------------------------------------------------------*/
 app.post("/api/submit", async (req, res) => {
   try {
@@ -115,17 +115,17 @@ app.post("/api/submit", async (req, res) => {
     );
 
     res.status(200).json({
-      message: "✅ Student details saved successfully!",
+      message: " Student details saved successfully!",
       student: updated,
     });
   } catch (err) {
-    console.error("❌ Error in /api/submit:", err);
+    console.error(" Error in /api/submit:", err);
     res.status(500).json({ message: "Failed to submit form" });
   }
 });
 
 /* ----------------------------------------------------------
-   🧠 ADMIN: VIEW, EDIT, DELETE STUDENTS
+    ADMIN: VIEW, EDIT, DELETE STUDENTS
 -------------------------------------------------------------*/
 app.get("/api/admin/students", async (req, res) => {
   try {
@@ -143,25 +143,25 @@ app.put("/api/admin/students/:id", async (req, res) => {
     });
     res
       .status(200)
-      .json({ message: "✅ Student updated successfully", updated });
+      .json({ message: " Student updated successfully", updated });
   } catch {
-    res.status(500).json({ message: "❌ Failed to update student" });
+    res.status(500).json({ message: " Failed to update student" });
   }
 });
 
 app.delete("/api/admin/students/:id", async (req, res) => {
   try {
     await Student.findByIdAndDelete(req.params.id);
-    res.status(200).json({ message: "🗑️ Student deleted successfully" });
+    res.status(200).json({ message: " Student deleted successfully" });
   } catch {
-    res.status(500).json({ message: "❌ Failed to delete student" });
+    res.status(500).json({ message: " Failed to delete student" });
   }
 });
 
 /* ----------------------------------------------------------
-   🧩 START SERVER
+   START SERVER
 -------------------------------------------------------------*/
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () =>
-  console.log(`🚀 Server running on http://localhost:${PORT}`)
+  console.log(` Server running on http://localhost:${PORT}`)
 );

@@ -46,11 +46,11 @@ function AdminDashboard() {
   const handleSave = async (id) => {
     try {
       await axios.put(`http://localhost:5000/api/admin/students/${id}`, editedStudent);
-      alert("✅ Student updated successfully!");
+      alert(" Student updated successfully!");
       setEditingId(null);
       fetchStudents();
     } catch (err) {
-      console.error("❌ Error updating student:", err);
+      console.error(" Error updating student:", err);
       alert("Failed to update student.");
     }
   };
@@ -59,15 +59,15 @@ function AdminDashboard() {
     if (!window.confirm("Are you sure you want to delete this student?")) return;
     try {
       await axios.delete(`http://localhost:5000/api/admin/students/${id}`);
-      alert("🗑️ Student deleted successfully!");
+      alert(" Student deleted successfully!");
       fetchStudents();
     } catch (err) {
-      console.error("❌ Error deleting student:", err);
+      console.error(" Error deleting student:", err);
       alert("Failed to delete student.");
     }
   };
 
-  // ✅ Logout handler
+  //  Logout handler
   const handleLogout = () => {
     if (window.confirm("Are you sure you want to log out?")) {
       navigate("/"); // Go back to login page
