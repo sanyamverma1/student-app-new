@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import apiClient from "../api";
 import "../styles/login.css";
 
 function Login() {
@@ -22,7 +22,7 @@ function Login() {
     try {
       // 🧩 Admin login
       if (role === "admin") {
-        const res = await axios.post("http://localhost:5000/api/admin/login", {
+        const res = await apiClient.post("/api/admin/login", {
           email,
           password,
         });
@@ -37,7 +37,7 @@ function Login() {
         return;
       }
 
-      const res = await axios.post("http://localhost:5000/api/login", {
+      const res = await apiClient.post("/api/login", {
         email,
         password,
       });
@@ -67,7 +67,7 @@ function Login() {
 
   return (
     <div className="login-container">
-      <h2>Login</h2>
+      <h2>Login!!!!</h2>
 
       <form onSubmit={handleSubmit}>
         {/* Role selector */}

@@ -59,7 +59,7 @@ app.post("/api/login", async (req, res) => {
     if (!email.toLowerCase().endsWith("@student.edu.au")) {
       return res
         .status(400)
-        .json({ message: "Only Swinburne student emails are allowed." });
+        .json({ message: "Only student emails are allowed." });
     }
 
     let student = await Student.findOne({ email });
@@ -163,5 +163,10 @@ app.delete("/api/admin/students/:id", async (req, res) => {
 -------------------------------------------------------------*/
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () =>
+<<<<<<< HEAD
   console.log(` Server running on http://localhost:${PORT}`)
 );
+=======
+  console.log(`🚀 Server running on http://localhost:${PORT}`)
+);
+>>>>>>> 3eca0b264b253ab9ea30a291db7ff61c4b90c2e5
